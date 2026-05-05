@@ -1,13 +1,13 @@
 # 🎲 Monopoly (SFML)
-### A Graphical Monopoly Game in C++ using SFML
+### A Graphical Monopoly Game in C++ using SFML — Built with Object-Oriented Design
 
-> The classic Monopoly board game — brought to life with real graphics, built entirely in C++.
+> The classic Monopoly board game — modelled as a clean OOP system, rendered with real graphics in C++.
 
 ---
 
 ## What is this?
 
-A fully playable **Monopoly board game** with a graphical interface, built in C++ using the **SFML (Simple and Fast Multimedia Library)**. Unlike terminal-based games, this one renders the actual board, pieces, and UI visually in a window — making it feel like a real game.
+A fully playable **Monopoly board game** with a graphical interface, built in C++ using the **SFML (Simple and Fast Multimedia Library)**. The project is structured around **object-oriented principles** — every real-world entity in Monopoly (players, properties, tiles, cards, the bank) is represented as a class with its own state and behaviour, making the codebase modular, readable, and easy to extend.
 
 This project is forked from [WarMachine108/Monopoly-SFML-](https://github.com/WarMachine108/Monopoly-SFML-).
 
@@ -38,12 +38,35 @@ Monopoly-SFML-/
 
 ---
 
+## OOP Design
+
+This is where the core of the project lives. Monopoly is a naturally object-oriented problem — and this project treats it that way.
+
+| Class / Entity | Responsibility |
+|---|---|
+| `Player` | Owns a balance, a position on the board, and a list of properties. Handles buying, paying rent, going to jail, and bankruptcy. |
+| `Property` | Encapsulates a tile's name, price, rent tiers, color group, and ownership state. |
+| `Tile` / `Board` | Represents each square on the board — properties, Chance, Community Chest, Go, Jail, Tax, etc. The board manages the full 40-tile layout. |
+| `Dice` | Encapsulates random roll logic and tracks doubles. |
+| `Card` | Models Chance and Community Chest cards — each card knows its own effect and applies it to the active player. |
+| `Bank` | Manages the supply of houses, hotels, and money. Enforces game-wide financial rules. |
+| `Game` | The top-level controller — owns the game loop, manages turn order, and coordinates all other objects. |
+
+Key OOP concepts applied throughout:
+- **Encapsulation** — each class owns and controls its own data; no direct state manipulation from outside
+- **Abstraction** — the `Game` class drives the loop without knowing the internals of `Player` or `Property`
+- **Inheritance** — tile types (Property, Tax, Jail, Go, Card tiles) share a base `Tile` interface
+- **Polymorphism** — `Tile::onLand(Player&)` behaves differently depending on which tile type a player lands on
+
+---
+
 ## How It Works
 
-1. **SFML** creates and manages the game window, handles rendering, and processes player input (mouse clicks, keyboard).
-2. **Assets/** holds all the visual elements — the board image, property cards, player tokens, dice, etc.
-3. All game logic — turns, dice rolls, property buying, rent, and bankruptcy — is handled inside `Monopoly(SFML).cpp`.
-4. Players take turns interacting with the game through the graphical window, just like the real board game.
+1. At startup, the `Board` initializes all 40 tiles as their appropriate subclass types.
+2. `Game` creates `Player` objects and begins the turn loop.
+3. On each turn, `Dice` is rolled, the active `Player`'s position is updated, and `Tile::onLand()` is called — triggering buying prompts, rent payments, card draws, or jail effects automatically.
+4. **SFML** renders the current game state every frame — the board, player tokens, property ownership, and UI panels are all drawn from object state.
+5. The game ends when all but one `Player` are bankrupt.
 
 ---
 
