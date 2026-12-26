@@ -1,3 +1,7 @@
+## Web version
+
+A multiplayer web version is available in [web/](web/README.md). See its README for startup and testing commands.
+
 # 🎲 Monopoly (SFML)
 ### A Graphical Monopoly Game in C++ using SFML — Built with Object-Oriented Design
 
@@ -129,3 +133,4 @@ cd Monopoly-SFML-
 **WarMachine108** — [github.com/WarMachine108](https://github.com/WarMachine108)
 
 **Forked & maintained by usaiddd** — [github.com/usaiddd](https://github.com/usaiddd)
+

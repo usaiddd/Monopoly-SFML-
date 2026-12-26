@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d25">
+<title>Monopoly · Board Club</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+ <button class="brand" data-action="home" aria-label="Board Club home"><span class="brand-mark">M</span><span>BOARD CLUB<small>THE GAME ROOM</small></span></button>
+ <nav><button data-action="rules">How to play</button><button class="sound" data-action="sound" aria-label="Toggle sound">♫ <span>Sound off</span></button></nav>
+</header>
+<main id="app"></main>
+<div id="overlay" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
